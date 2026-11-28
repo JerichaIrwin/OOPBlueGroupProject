@@ -11,38 +11,29 @@ import enums.County;
  */
 public class Location {
     
-    private String area;
-    private String county;
+    private County county;
     
-    public Location(String area, String county){
-        setArea(area);
+    public Location(County county){
         setCounty(county);
     }
-    
-    public String getArea(){
-        return area;
-    }
-    
-    public void setArea(String area){
-        if(area == null){
-            throw new IllegalArgumentException("Area cannot be empty");
-        }
-        this.area=area;
-    }
-    
-    public String getCounty(){
+       
+    public County getCounty(){
         return county;
     }
     
-    public void setCounty(String county){
+    public void setCounty(County county){
         if(county == null){
-            throw new IllegalArgumentException("County cannot be empty");
+            throw new IllegalArgumentException("County must be choosen");
         }
         this.county=county;
     }
     
+    public boolean isInCounty(County countyCheck){
+        return county == countyCheck;
+    }
+    
     @Override
     public String toString(){
-        return area + county;
+        return county.toString();
     }
 }
