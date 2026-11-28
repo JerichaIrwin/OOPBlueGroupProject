@@ -5,12 +5,13 @@
 package qualification;
 
 import enums.QualificationVerified;
+import interfaces.Verifiable;
 
 /**
  *@author Owner
  * Counsellor qualification details for verification
  */
-public class Qualification {
+public class Qualification implements Verifiable {
         
     private String qualificationType;
     private String accreditedBy;
@@ -72,5 +73,20 @@ public class Qualification {
     @Override
     public String toString(){
         return qualificationType + accreditedBy + yearEarned + verified;
+    }
+
+    @Override
+    public boolean isVerified() {
+        return verified == QualificationVerified.VERIFIED;
+    }
+
+    @Override
+    public void approve() {
+        verified = QualificationVerified.VERIFIED;
+    }
+    
+    @Override
+    public void reject() {
+        verified = QualificationVerified.REJECTED;
     }
 }
