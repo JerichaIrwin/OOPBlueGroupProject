@@ -31,7 +31,7 @@ public class Location {
     }
     
     public String getCounty(){
-        return area;
+        return county;
     }
     
     public void setCounty(String county){
