@@ -37,6 +37,10 @@ public abstract class Person implements Storable {
         this.status = AccountType.ACTIVE;
     }
 
+    public String getAccountId() {
+        return accountId;
+    }
+
     public void setName(String name) {//doesnt allow name to be empty, removes trailing or leading spaces
         if(name == null || name.trim().isEmpty()){
             throw new IllegalArgumentException("Please enter your name");
