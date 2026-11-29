@@ -107,7 +107,8 @@ public class SectionBLanding extends javax.swing.JFrame {
     }//GEN-LAST:event_btnFindCounsellorActionPerformed
 
     private void btnCreateProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateProfileActionPerformed
-        // TODO add your handling code here:
+        new ProfileCreation(person, minimumAge, this).setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_btnCreateProfileActionPerformed
 
     private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
