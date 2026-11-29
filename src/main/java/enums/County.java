@@ -16,7 +16,7 @@ public enum County {
     LONGFORD("Longford"),LOUTH("Louth"),MAYO("Mayo"),MEATH("Meath"),MONAGHAN("Monaghan"),
     OFFALY("Offaly"),ROSCOMMON("Roscommon"),SLIGO("Sligo"),TIPPERARY("Tipperary"),
     TYRONE("Tyrone"),WATERFORD("Waterford"),WESTMEATH("Westmeath"),WEXFORD("Wexford"),
-    WICKLOW("Wicklow");  
+    WICKLOW("Wicklow"), NO_PREFERENCE("No Preference");  
     
     private final String county;
     
