@@ -131,7 +131,7 @@ public abstract class Person implements Storable {
     public abstract String getAccountSummary();
     
     protected String getBasicAccountInfo(){
-        return accountId + "-" + name + "-" + email + "-" + dateOfBirth + "-" + status;
+        return accountId + "|" + name + "|" + email + "|" + dateOfBirth + "|" + status;
     }
     
     @Override

@@ -47,8 +47,7 @@ public class User extends Person{
 
     @Override
     public String toFileString() {
-        return "User" + "-" + getBasicAccountInfo() + "-" + preferredCounty;
+        return "User" + "|" + getBasicAccountInfo() + "|" + preferredCounty.name();
     }
-    
     
 }
