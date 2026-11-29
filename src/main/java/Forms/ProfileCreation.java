@@ -4,6 +4,12 @@
  */
 package Forms;
 
+import enums.County;
+import enums.Speciality;
+import enums.Visibility;
+import person.PersonManager;
+import safety.AgeVerification;
+
 /**
  *
  * @author Owner
@@ -11,12 +17,20 @@ package Forms;
 public class ProfileCreation extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProfileCreation.class.getName());
+    
+    private PersonManager person;
+    private AgeVerification minimumAge;
+    private javax.swing.JFrame SectionBLanding;
 
     /**
      * Creates new form ProfileCreation
      */
-    public ProfileCreation() {
+    public ProfileCreation(PersonManager person, AgeVerification minimumAge, javax.swing.JFrame SectionBLanding) {
         initComponents();
+        this.person = person;
+        this.minimumAge = minimumAge;
+        this.SectionBLanding = SectionBLanding;
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -62,7 +76,7 @@ public class ProfileCreation extends javax.swing.JFrame {
         cmbCounsellorCounty = new javax.swing.JComboBox<>();
         jLabel10 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Profile Form");
 
@@ -78,8 +92,8 @@ public class ProfileCreation extends javax.swing.JFrame {
         txaBio.setText("Bio");
         jScrollPane1.setViewportView(txaBio);
 
-        cmbVisibility.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cmbVisibility.setToolTipText("Profile Visibility");
+        cmbVisibility.addActionListener(this::cmbVisibilityActionPerformed);
 
         chkShowEmail.setText("show");
         chkShowEmail.addActionListener(this::chkShowEmailActionPerformed);
@@ -131,8 +145,6 @@ public class ProfileCreation extends javax.swing.JFrame {
 
         btnCreate.setText("Create");
 
-        cmbPreferredCounty.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         javax.swing.GroupLayout pnlUserLayout = new javax.swing.GroupLayout(pnlUser);
         pnlUser.setLayout(pnlUserLayout);
         pnlUserLayout.setHorizontalGroup(
@@ -151,10 +163,6 @@ public class ProfileCreation extends javax.swing.JFrame {
         );
 
         jLabel9.setText("Preferred County");
-
-        cmbSpeciality.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        cmbCounsellorCounty.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout pnlCounsellorLayout = new javax.swing.GroupLayout(pnlCounsellor);
         pnlCounsellor.setLayout(pnlCounsellorLayout);
@@ -323,33 +331,17 @@ public class ProfileCreation extends javax.swing.JFrame {
     }//GEN-LAST:event_rdoUserActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        // TODO add your handling code here:
+        SectionBLanding.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void cmbVisibilityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbVisibilityActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbVisibilityActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ProfileCreation().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
@@ -359,10 +351,10 @@ public class ProfileCreation extends javax.swing.JFrame {
     private javax.swing.JCheckBox chkShowDob;
     private javax.swing.JCheckBox chkShowEmail;
     private javax.swing.JCheckBox chkShowPhoneNum;
-    private javax.swing.JComboBox<County> cmbCounsellorCounty;
-    private javax.swing.JComboBox<County> cmbPreferredCounty;
-    private javax.swing.JComboBox<Speciality> cmbSpeciality;
-    private javax.swing.JComboBox<Visibility> cmbVisibility;
+    private javax.swing.JComboBox<enums.County> cmbCounsellorCounty;
+    private javax.swing.JComboBox<enums.County> cmbPreferredCounty;
+    private javax.swing.JComboBox<enums.Speciality> cmbSpeciality;
+    private javax.swing.JComboBox<enums.Visibility> cmbVisibility;
     private javax.swing.ButtonGroup grpType;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;

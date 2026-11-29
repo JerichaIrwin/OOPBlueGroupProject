@@ -4,6 +4,11 @@
  */
 package Forms;
 
+import person.PersonManager;
+import safety.AgeVerification;
+
+
+
 /**
  * @author Jericha
  * 
@@ -11,12 +16,19 @@ package Forms;
 public class SectionBLanding extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SectionBLanding.class.getName());
-
+    
+    private PersonManager person;
+    private AgeVerification minimumAge;
+    
     /**
      * Creates new form SectionBLanding
      */
     public SectionBLanding() {
         initComponents();
+        person = new PersonManager();
+        //person.loadSampleData();
+        minimumAge = new AgeVerification();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -42,6 +54,7 @@ public class SectionBLanding extends javax.swing.JFrame {
 
         btnCreateProfile.setText("Create a Profile");
         btnCreateProfile.setToolTipText("");
+        btnCreateProfile.addActionListener(this::btnCreateProfileActionPerformed);
 
         btnFindCounsellor.setText("Find a Counsellor");
         btnFindCounsellor.addActionListener(this::btnFindCounsellorActionPerformed);
@@ -49,6 +62,7 @@ public class SectionBLanding extends javax.swing.JFrame {
         btnEmergency.setText("Emergency");
 
         btnExit.setText("Exit");
+        btnExit.addActionListener(this::btnExitActionPerformed);
 
         btnBookings.setText("Bookings");
 
@@ -91,6 +105,14 @@ public class SectionBLanding extends javax.swing.JFrame {
     private void btnFindCounsellorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFindCounsellorActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnFindCounsellorActionPerformed
+
+    private void btnCreateProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateProfileActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCreateProfileActionPerformed
+
+    private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_btnExitActionPerformed
 
     /**
      * @param args the command line arguments
