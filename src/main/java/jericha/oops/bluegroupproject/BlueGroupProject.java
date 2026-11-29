@@ -11,6 +11,6 @@ package jericha.oops.bluegroupproject;
 public class BlueGroupProject {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        java.awt.EventQueue.invokeLater(() -> new Forms.SectionBLanding().setVisible(true));
     }
 }
