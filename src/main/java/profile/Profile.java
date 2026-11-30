@@ -13,10 +13,16 @@ public class Profile {
             
     private String bio;
     private Visibility visibility;
-    
-    public Profile(String bio, Visibility visibility){
+    private boolean showEmail;
+    private boolean showCounty;
+    private boolean showPhoneNum;
+
+        public Profile(String bio, Visibility visibility){
         setBio(bio);
         setVisibility(visibility);
+        this.showCounty = false;
+        this.showEmail = false;
+        this.showPhoneNum = false;
     }
 
     public String getBio() {
@@ -24,6 +30,9 @@ public class Profile {
     }
 
     public void setBio(String bio) {
+        if(bio == null || bio.length() > 500){
+            throw new IllegalArgumentException("Please enter a short bio");
+        }
         this.bio = bio;
     }
 
@@ -37,9 +46,35 @@ public class Profile {
         }
         this.visibility = visibility;
     }
+
+    public boolean isShowEmail() {
+        return showEmail;
+    }
+
+    public void setShowEmail(boolean showEmail) {
+        this.showEmail = showEmail;
+    }
+
+    public boolean isShowCounty() {
+        return showCounty;
+    }
+
+    public void setShowCounty(boolean showCounty) {
+        this.showCounty = showCounty;
+    }
+
+    public boolean isShowPhoneNum() {
+        return showPhoneNum;
+    }
+
+    public void setShowPhoneNum(boolean showPhoneNum) {
+        this.showPhoneNum = showPhoneNum;
+    }
     
+    
+ 
     @Override
     public String toString(){
-        return bio + visibility;
+        return bio + " | " + visibility;
     }
 }

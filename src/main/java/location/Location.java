@@ -6,7 +6,7 @@ package location;
 
 import enums.County;
 /**
- *@author Owner
+ *@author Jericha
  * setting location for counsellor bookings and meet-ups, used for searching by area
  */
 public class Location {
@@ -23,13 +23,16 @@ public class Location {
     
     public void setCounty(County county){
         if(county == null){
-            throw new IllegalArgumentException("County must be choosen");
+            throw new IllegalArgumentException("County must be chosen");
         }
         this.county=county;
     }
     
-    public boolean isInCounty(County countyCheck){
-        return county == countyCheck;
+    public boolean isInCounty(County preferred){
+        if(county == County.NO_PREFERENCE || preferred == County.NO_PREFERENCE){
+            return true;
+        }
+        return county == preferred;
     }
     
     @Override

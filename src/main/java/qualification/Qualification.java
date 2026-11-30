@@ -6,9 +6,10 @@ package qualification;
 
 import enums.QualificationVerified;
 import interfaces.Verifiable;
+import java.time.Year;
 
 /**
- *@author Owner
+ *@author Jericha
  * Counsellor qualification details for verification
  */
 public class Qualification implements Verifiable {
@@ -18,12 +19,11 @@ public class Qualification implements Verifiable {
     private int yearEarned;
     private QualificationVerified verified;
     
-    public Qualification(String qualificationType, String accreditedBy, int yearEarned, 
-    QualificationVerified verified){
+    public Qualification(String qualificationType, String accreditedBy, int yearEarned){
         setQualificationType(qualificationType);
         setAccreditedBy(accreditedBy);
         setYearEarned(yearEarned);
-        setVerified(verified);
+        this.verified = QualificationVerified.PENDING;
     }
     
     public String getQualificationType(){
@@ -34,7 +34,7 @@ public class Qualification implements Verifiable {
         if(qualificationType == null || qualificationType.trim().isEmpty()){
             throw new IllegalArgumentException("Qualification cannot be empty");
         }
-        this.qualificationType=qualificationType;
+        this.qualificationType=qualificationType.trim();
     }
 
     public String getAccreditedBy() {
@@ -45,7 +45,7 @@ public class Qualification implements Verifiable {
         if(accreditedBy == null || accreditedBy.trim().isEmpty()){
             throw new IllegalArgumentException("Accredited Institute must be entered");
         }
-        this.accreditedBy = accreditedBy;
+        this.accreditedBy = accreditedBy.trim();
     }
 
     public int getYearEarned() {
@@ -53,7 +53,7 @@ public class Qualification implements Verifiable {
     }
 
     public void setYearEarned(int yearEarned) {
-        if(yearEarned <= 1900 || yearEarned > 2026){
+        if(yearEarned < 1900 || yearEarned > Year.now().getValue()){
             throw new IllegalArgumentException("Invalid year entered. Try again");
         }
         this.yearEarned = yearEarned;
@@ -72,7 +72,7 @@ public class Qualification implements Verifiable {
 
     @Override
     public String toString(){
-        return qualificationType + accreditedBy + yearEarned + verified;
+        return qualificationType + " | " + accreditedBy + " | " +  yearEarned + " | " + verified;
     }
 
     @Override
