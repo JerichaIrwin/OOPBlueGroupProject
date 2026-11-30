@@ -46,6 +46,7 @@ public class SectionBLanding extends javax.swing.JFrame {
         btnEmergency = new javax.swing.JButton();
         btnExit = new javax.swing.JButton();
         btnBookings = new javax.swing.JButton();
+        btnReport = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Walk-E Talk-E: Section B");
@@ -66,6 +67,8 @@ public class SectionBLanding extends javax.swing.JFrame {
 
         btnBookings.setText("Bookings");
 
+        btnReport.setText("Report");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -78,7 +81,8 @@ public class SectionBLanding extends javax.swing.JFrame {
                     .addComponent(btnFindCounsellor)
                     .addComponent(btnEmergency)
                     .addComponent(btnExit)
-                    .addComponent(btnBookings))
+                    .addComponent(btnBookings)
+                    .addComponent(btnReport))
                 .addContainerGap(273, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -92,7 +96,9 @@ public class SectionBLanding extends javax.swing.JFrame {
                 .addComponent(btnFindCounsellor)
                 .addGap(18, 18, 18)
                 .addComponent(btnBookings)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 85, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(btnReport)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
                 .addComponent(btnEmergency)
                 .addGap(18, 18, 18)
                 .addComponent(btnExit)
@@ -146,6 +152,7 @@ public class SectionBLanding extends javax.swing.JFrame {
     private javax.swing.JButton btnEmergency;
     private javax.swing.JButton btnExit;
     private javax.swing.JButton btnFindCounsellor;
+    private javax.swing.JButton btnReport;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }

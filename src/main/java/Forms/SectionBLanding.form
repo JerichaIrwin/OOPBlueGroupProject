@@ -33,6 +33,7 @@
                   <Component id="btnEmergency" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="btnExit" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="btnBookings" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnReport" alignment="0" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace pref="273" max="32767" attributes="0"/>
           </Group>
@@ -49,7 +50,9 @@
               <Component id="btnFindCounsellor" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Component id="btnBookings" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="85" max="32767" attributes="0"/>
+              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <Component id="btnReport" min="-2" max="-2" attributes="0"/>
+              <EmptySpace pref="44" max="32767" attributes="0"/>
               <Component id="btnEmergency" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Component id="btnExit" min="-2" max="-2" attributes="0"/>
@@ -97,6 +100,11 @@
     <Component class="javax.swing.JButton" name="btnBookings">
       <Properties>
         <Property name="text" type="java.lang.String" value="Bookings"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnReport">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Report"/>
       </Properties>
     </Component>
   </SubComponents>
