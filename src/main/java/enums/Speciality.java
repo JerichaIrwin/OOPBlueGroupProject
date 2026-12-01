@@ -11,7 +11,11 @@ package enums;
 public enum Speciality {
     ADDICTION("Addiction"),
     GRIEF("Grief"),
-    RELATIONSHIPS("Relationships");  
+    RELATIONSHIPS("Relationships"),
+    STRESS("Stress"),
+    TRAUMA("Trauma"),
+    ANXIETY("Axiety"),
+    DEPRESSION("Depression");  
     
     private final String speciality;
     

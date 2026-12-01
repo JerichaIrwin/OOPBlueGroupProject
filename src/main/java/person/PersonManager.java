@@ -4,7 +4,16 @@
  */
 package person;
 
+import enums.AccountType;
+import enums.County;
+import enums.Speciality;
+import enums.Visibility;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import location.Location;
+import profile.Profile;
+import qualification.Qualification;
+
 
 /**
  * @author Jericha
@@ -12,7 +21,7 @@ import java.util.ArrayList;
  */
 public class PersonManager {
     private ArrayList<Person> person = new ArrayList<>();//list of all account holders regardless of type
-    
+       
     public void addPerson(Person a){//adding a new person, checks for empty info or if they've already signed up
     if (a == null){
         throw new IllegalArgumentException("No Person information");
@@ -38,9 +47,18 @@ public class PersonManager {
         return names;
     }
     
-    public Person findByEmail(String email){//brings back list of emails that match the searched email adress(not case sensitive)
+    public Person findByEmail(String email){//brings account that match the searched email address(not case sensitive)
         for (Person a : person) {
             if (a.getEmail().equalsIgnoreCase(email)){
+                return a;
+            }
+        }
+        return null;
+    }
+    
+    public Person findById(String accountId){//brings back account that matches the searched ID(not case sensitive)
+        for (Person a : person) {
+            if (a.getAccountId().equalsIgnoreCase(accountId)){
                 return a;
             }
         }
@@ -50,4 +68,20 @@ public class PersonManager {
     public boolean removeAccount(String id){
         return person.removeIf(a -> a.getAccountId().equals(id));
     }
+    
+    public ArrayList<Counsellor> counsellor(County county, Speciality speciality){
+        ArrayList<Counsellor> results = new ArrayList<>();
+        for (Person a : person) {
+            if (a instanceof Counsellor){
+                Counsellor c = (Counsellor) a;
+                boolean countyTrue = (county == null) || c.getLocation().isInCounty(county);
+                boolean specialityTrue = (speciality == null) || c.getSpeciality() == speciality;
+                if (c.isVerified() && c.getStatus() == AccountType.ACTIVE && countyTrue && specialityTrue){
+                    results.add(c);
+                }
+            }
+        }
+    return results;    
+    }
+    
 }
