@@ -9,6 +9,14 @@ import enums.Speciality;
 import enums.Visibility;
 import person.PersonManager;
 import safety.AgeVerification;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
+import location.Location;
+import person. Counsellor;
+import person.Person;
+import person.User;
+import profile.Profile;
 
 /**
  *
@@ -30,7 +38,32 @@ public class ProfileCreation extends javax.swing.JFrame {
         this.person = person;
         this.minimumAge = minimumAge;
         this.SectionBLanding = SectionBLanding;
+        clearFields();
+        fillDropdowns();
+        updatePanels();     
         setLocationRelativeTo(null);
+    }
+    
+    private void clearFields(){
+        txtName.setText("");
+        txtEmail.setText("");
+        txtPhone.setText("");
+        txtDob.setText("");
+        txaBio.setText("");
+    }
+    
+    private void fillDropdowns(){
+        cmbVisibility.setModel(new javax.swing.DefaultComboBoxModel<>(Visibility.values()));
+        cmbPreferredCounty.setModel(new javax.swing.DefaultComboBoxModel<>(County.values()));
+        cmbSpeciality.setModel(new javax.swing.DefaultComboBoxModel<>(Speciality.values()));
+        cmbCounsellorCounty.setModel(new javax.swing.DefaultComboBoxModel<>(County.values()));
+    }
+    
+    private void updatePanels(){
+        pnlUser.setVisible(rdoUser.isSelected());
+        jLabel9.setVisible(rdoUser.isSelected());
+        pnlCounsellor.setVisible(rdoCounsellor.isSelected());
+        jLabel10.setVisible(rdoCounsellor.isSelected());
     }
 
     /**
@@ -52,9 +85,6 @@ public class ProfileCreation extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         txaBio = new javax.swing.JTextField();
         cmbVisibility = new javax.swing.JComboBox<>();
-        chkShowEmail = new javax.swing.JCheckBox();
-        chkShowDob = new javax.swing.JCheckBox();
-        chkShowPhoneNum = new javax.swing.JCheckBox();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -95,15 +125,6 @@ public class ProfileCreation extends javax.swing.JFrame {
         cmbVisibility.setToolTipText("Profile Visibility");
         cmbVisibility.addActionListener(this::cmbVisibilityActionPerformed);
 
-        chkShowEmail.setText("show");
-        chkShowEmail.addActionListener(this::chkShowEmailActionPerformed);
-
-        chkShowDob.setText("show");
-        chkShowDob.addActionListener(this::chkShowDobActionPerformed);
-
-        chkShowPhoneNum.setText("show");
-        chkShowPhoneNum.addActionListener(this::chkShowPhoneNumActionPerformed);
-
         jLabel2.setText("Name");
 
         jLabel3.setText("Email");
@@ -118,6 +139,7 @@ public class ProfileCreation extends javax.swing.JFrame {
 
         grpType.add(rdoCounsellor);
         rdoCounsellor.setText("Counsellor");
+        rdoCounsellor.addActionListener(this::rdoCounsellorActionPerformed);
 
         jLabel8.setText("Profile Type");
 
@@ -144,6 +166,7 @@ public class ProfileCreation extends javax.swing.JFrame {
         btnEmergency.setText("Emergency");
 
         btnCreate.setText("Create");
+        btnCreate.addActionListener(this::btnCreateActionPerformed);
 
         javax.swing.GroupLayout pnlUserLayout = new javax.swing.GroupLayout(pnlUser);
         pnlUser.setLayout(pnlUserLayout);
@@ -214,18 +237,11 @@ public class ProfileCreation extends javax.swing.JFrame {
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                    .addComponent(txtPhone)
-                                                    .addComponent(cmbVisibility, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                    .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                                        .addComponent(chkShowEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                        .addComponent(chkShowPhoneNum, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                                    .addComponent(chkShowDob, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                .addComponent(txtPhone)
+                                                .addComponent(cmbVisibility, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
                                         .addComponent(jLabel6))
                                     .addGroup(layout.createSequentialGroup()
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -260,12 +276,10 @@ public class ProfileCreation extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(chkShowEmail)
                             .addComponent(jLabel3))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(chkShowPhoneNum)
                             .addComponent(jLabel4))
                         .addGap(18, 18, 18)
                         .addComponent(jLabel5))
@@ -278,9 +292,7 @@ public class ProfileCreation extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(chkShowDob))
+                                .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(jLabel7)
@@ -314,20 +326,8 @@ public class ProfileCreation extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void chkShowEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowEmailActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chkShowEmailActionPerformed
-
-    private void chkShowDobActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowDobActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chkShowDobActionPerformed
-
-    private void chkShowPhoneNumActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPhoneNumActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chkShowPhoneNumActionPerformed
-
     private void rdoUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoUserActionPerformed
-        // TODO add your handling code here:
+        updatePanels();
     }//GEN-LAST:event_rdoUserActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
@@ -339,6 +339,53 @@ public class ProfileCreation extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbVisibilityActionPerformed
 
+    private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
+        try {
+            String name = txtName.getText().trim();
+            String email = txtEmail.getText().trim();
+            String phone = txtPhone.getText().trim();
+            String bio = txaBio.getText().trim();
+            
+            LocalDate dateOfBirth = LocalDate.parse(txtDob.getText().trim());
+            
+            if(!minimumAge.oldEnoughToJoin(dateOfBirth)){
+                JOptionPane.showMessageDialog(this, "You must be over 18 to join");
+                return;
+            }
+        
+            Visibility visibility = (Visibility) cmbVisibility.getSelectedItem();
+            Profile profile = new Profile(bio, visibility);
+                
+            Person account;
+            if (rdoUser.isSelected()) {
+                County preferred = (County) cmbPreferredCounty.getSelectedItem();
+                account = new User(name, email, phone, dateOfBirth, profile, preferred);
+            }
+            else {
+                Speciality speciality = (Speciality) cmbSpeciality.getSelectedItem();
+                County county = (County) cmbCounsellorCounty.getSelectedItem();
+                account = new Counsellor(name, email, phone, dateOfBirth, profile, speciality, new Location(county));
+            }
+        
+            person.addPerson(account);
+        
+            JOptionPane.showMessageDialog(this, "Welcome to the Community, " + name);
+            clearFields();
+            }
+        
+        catch (DateTimeParseException ex){
+            JOptionPane.showMessageDialog(this, "Please enter date in format yyyy-mm-dd");            
+        }
+        catch (IllegalArgumentException ex){
+            JOptionPane.showMessageDialog(this, "Please check your details");            
+        }
+        
+    }//GEN-LAST:event_btnCreateActionPerformed
+
+    private void rdoCounsellorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoCounsellorActionPerformed
+        updatePanels();
+    }//GEN-LAST:event_rdoCounsellorActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -348,9 +395,6 @@ public class ProfileCreation extends javax.swing.JFrame {
     private javax.swing.JButton btnCreate;
     private javax.swing.JButton btnEmergency;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JCheckBox chkShowDob;
-    private javax.swing.JCheckBox chkShowEmail;
-    private javax.swing.JCheckBox chkShowPhoneNum;
     private javax.swing.JComboBox<enums.County> cmbCounsellorCounty;
     private javax.swing.JComboBox<enums.County> cmbPreferredCounty;
     private javax.swing.JComboBox<enums.Speciality> cmbSpeciality;
